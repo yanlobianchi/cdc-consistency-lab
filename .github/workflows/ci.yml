@@ -11,5 +11,5 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          cache: maven
-      - run: mvn -B -f app/pom.xml verify
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build

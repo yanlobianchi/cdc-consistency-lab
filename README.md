@@ -35,7 +35,7 @@ asking for an unnecessary snapshot only costs a few duplicate events.
 
 ## Run the demo
 
-Requirements: Docker with Compose. The app image is built with Maven inside Docker.
+Requirements: Docker with Compose. The app image is built with Gradle inside Docker.
 
 ```bash
 ./scripts/demo.sh          # starts everything and walks through the scenarios
@@ -48,11 +48,13 @@ tenant with the same ids, deletes a claim from the target to simulate a lost eve
 
 ## Run the tests
 
-Requirements: Java 21, Maven and Docker (Testcontainers starts PostgreSQL).
+Requirements: Java 21 and Docker (Testcontainers starts PostgreSQL). Gradle comes with the wrapper.
 
 ```bash
-mvn -f app/pom.xml verify
+./gradlew build        # Windows: gradlew.bat build
 ```
+
+The runnable jar ends up in `app/build/libs/app-all.jar`.
 
 `ConsistencyTest` uses Kafka Streams' `TopologyTestDriver` with Debezium-shaped events against a
 real PostgreSQL and covers: claim before batch, replays, tenant isolation, delete of a waiting
@@ -80,7 +82,7 @@ claim, 50 concurrent batch/claim races, and the reconciler signals.
 | `PENDING_TIMEOUT_SECONDS` | `60` (how long a claim may wait before the reconciler asks for its batch) |
 | `STREAM_THREADS` | `2` |
 
-`java -jar app.jar` runs the stream; `java -jar app.jar reconcile` runs one reconciliation pass
+`java -jar app-all.jar` runs the stream; `java -jar app-all.jar reconcile` runs one reconciliation pass
 (in production this would be a scheduled job).
 
 ## What a production version would add
